@@ -1,5 +1,5 @@
 {
-  "name": "Bankzy main - PR e CI obrigatorios",
+  "name": "Bankzy main - somente release e CI",
   "target": "branch",
   "enforcement": "active",
   "bypass_actors": [],

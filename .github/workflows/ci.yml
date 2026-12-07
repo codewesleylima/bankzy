@@ -2,10 +2,10 @@ name: Bankzy CI
 
 on:
   push:
-    branches: ['feature/**']
+    branches: ['feature/**', develop, 'release/**', main]
   pull_request:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [develop, 'release/**', main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
 
 permissions:
   contents: read
@@ -19,19 +19,23 @@ jobs:
     name: Validar rota
     runs-on: ubuntu-latest
     steps:
-      - name: Exigir feature para main
-        if: github.event_name == 'pull_request'
+      - name: 01 - Obter regras de promoção
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: 02 - Validar origem e destino
         env:
-          SOURCE_BRANCH: ${{ github.head_ref }}
-        run: |
-          if [[ ! "$SOURCE_BRANCH" =~ ^feature/[a-z0-9][a-z0-9._/-]*$ ]]; then
-            echo "::error::PR para main deve partir de feature/<descricao>. Crie uma branch feature a partir de main e abra o PR novamente."
-            exit 1
-          fi
+          EVENT_NAME: ${{ github.event_name }}
+          SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
+          TARGET_BRANCH: ${{ github.base_ref }}
+        run: python3 .github/scripts/flow.py route "$EVENT_NAME" "$SOURCE_BRANCH" "$TARGET_BRANCH"
+      - name: 03 - Testar regras de promoção
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
   verify:
     name: Build, testes e segurança
     needs: route
+    if: github.event_name == 'pull_request' || github.ref_name != 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     services:
@@ -58,19 +62,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-
       - name: 02 - Preparar Java 25
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: '25'
-
       - name: 03 - Preparar Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-
       - name: 04 - Build, teste com PostgreSQL e cobertura
         run: bash ./gradlew clean check bootJar --no-daemon
-
       - name: 05 - Vulnerabilidades, segredos e configuração
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -79,9 +79,50 @@ jobs:
           scanners: vuln,misconfig,secret
           severity: HIGH,CRITICAL
           exit-code: '1'
-
       - name: 06 - Revisar dependências adicionadas
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
+
+  promote:
+    name: Preparar próximo PR
+    needs: [route, verify]
+    if: github.event_name == 'push' && github.ref_name != 'main' && needs.verify.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: 01 - Obter regras de promoção
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: 02 - Criar release ou próximo PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 .github/scripts/flow.py promote
+
+  tag:
+    name: Registrar versão em main
+    needs: route
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: 01 - Obter regras de versão
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: 02 - Registrar tag após merge da release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 .github/scripts/flow.py tag
