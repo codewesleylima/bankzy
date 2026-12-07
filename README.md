@@ -10,7 +10,20 @@ No Windows, com Java 25 instalado:
 .\gradlew.bat clean check bootJar
 ```
 
-O teste local usa H2 em memória e verifica a conexão. Para executar a aplicação fora dos testes, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para um PostgreSQL disponível.
+O teste Gradle isolado usa H2 em memória. Para validar a aplicação com o PostgreSQL exclusivo do Bankzy, use o Docker Desktop e execute:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local.ps1 -TestOnly
+```
+
+O script cria `.env` com uma senha aleatória na primeira execução, inicia o serviço `db` de `compose.yaml`, aguarda o banco ficar saudável e executa o teste de conexão com PostgreSQL. Para iniciar a API com esse mesmo banco:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
+Invoke-RestMethod http://localhost:8080/actuator/health
+```
+
+Execute a consulta HTTP em outro terminal enquanto a API estiver aberta. O banco usa `bankzy`/`bankzy_app` em `localhost:55432` e persiste no volume `bankzy_bankzy_postgres_data`. A senha fica só no `.env`, ignorado pelo Git. `docker compose down` para o container sem apagar os dados. Os testes da CI continuam usando um PostgreSQL temporário e exclusivo do runner. Ainda não há tabelas de negócio; o modelo e as migrações serão definidos com os primeiros recursos da API.
 
 ## Fluxo de branches e CI
 
