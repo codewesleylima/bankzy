@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bankzy
+      POSTGRES_USER: bankzy_app
+      POSTGRES_PASSWORD: ${BANKZY_DB_PASSWORD:?Defina BANKZY_DB_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - bankzy_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankzy_app -d bankzy"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  bankzy_postgres_data:

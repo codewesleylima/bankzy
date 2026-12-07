@@ -39,3 +39,6 @@ out/
 ### Python tooling for CI ###
 __pycache__/
 *.pyc
+
+### Credenciais locais ###
+.env
