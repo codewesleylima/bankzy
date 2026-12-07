@@ -57,6 +57,7 @@ jobs:
       SPRING_DATASOURCE_USERNAME: bankzy
       SPRING_DATASOURCE_PASSWORD: bankzy_ci
       BANKZY_EXPECT_DB: PostgreSQL
+      BANKZY_EXPECT_DB_NAME: bankzy_ci
     steps:
       - name: 01 - Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

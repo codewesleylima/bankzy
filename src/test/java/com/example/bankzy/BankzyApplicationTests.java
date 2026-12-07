@@ -22,6 +22,10 @@ class BankzyApplicationTests {
             assertTrue(connection.isValid(5));
             String expected = System.getenv().getOrDefault("BANKZY_EXPECT_DB", "H2");
             assertEquals(expected, connection.getMetaData().getDatabaseProductName());
+            String expectedName = System.getenv("BANKZY_EXPECT_DB_NAME");
+            if (expectedName != null) {
+                assertEquals(expectedName, connection.getCatalog());
+            }
         }
     }
 
