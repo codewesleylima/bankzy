@@ -36,6 +36,10 @@ out/
 ### VS Code ###
 .vscode/
 
+# Local application database credentials
+/src/main/resources/application.properties
+.env
+
 ### Python tooling for CI ###
 __pycache__/
 *.pyc
