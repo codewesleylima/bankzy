@@ -46,7 +46,7 @@ try {
     docker compose up -d --wait db
     if ($LASTEXITCODE -ne 0) { throw 'MySQL did not start.' }
     if ($TestOnly) {
-        & .\gradlew.bat test --no-daemon
+        & .\gradlew.bat clean check bootJar --no-daemon
     } else {
         & .\gradlew.bat bootRun --no-daemon
     }
