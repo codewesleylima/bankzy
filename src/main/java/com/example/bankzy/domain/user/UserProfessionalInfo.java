@@ -21,19 +21,5 @@ public class UserProfessionalInfo {
 
     protected UserProfessionalInfo() {}
 
-    private UserProfessionalInfo(String professionalInfoOccupation,
-                                 EmploymentType professionalInfoemploymentType,
-                                 String professionalInfoCompanyName,
-                                 String professionalInfoCompanyCnpj,
-                                 BigDecimal professionalInformallyIncome,
-                                 LocalDate professionalInfoAdmissionDate) {
-        this.professionalInfoOccupation = professionalInfoOccupation;
-        this.professionalInfoemploymentType = professionalInfoemploymentType;
-        this.professionalInfoCompanyName = professionalInfoCompanyName;
-        this.professionalInfoCompanyCnpj = professionalInfoCompanyCnpj;
-        this.professionalInformallyIncome = professionalInformallyIncome;
-        this.professionalInfoAdmissionDate = professionalInfoAdmissionDate;
-
-    }
 
 }

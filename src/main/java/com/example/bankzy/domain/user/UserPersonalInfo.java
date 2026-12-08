@@ -36,18 +36,4 @@ public class UserPersonalInfo {
 
     protected UserPersonalInfo(){}
 
-    private UserPersonalInfo(String userCpf,
-                             String userRg,
-                             LocalDate userBirthDate,
-                             String userMotherName,
-                             String userNationality,
-                             Gender userGender){
-        this.userCpf = userCpf;
-        this.userRg = userRg;
-        this.userBirthDate = userBirthDate;
-        this.userMotherName = userMotherName;
-        this.userNationality = userNationality;
-        this.userGender = userGender;
-
-    }
 }

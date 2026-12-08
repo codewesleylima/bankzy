@@ -15,9 +15,4 @@ public class UserAddress {
 
     protected UserAddress() {}
 
-    private UserAddress(String userStreet, String userCity, String userZipCode){
-        this.userStreet = userStreet;
-        this.userCity = userCity;
-        this.userZipCode = userZipCode;
-    }
 }
