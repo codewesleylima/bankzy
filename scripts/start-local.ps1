@@ -38,6 +38,8 @@ $env:SPRING_DATASOURCE_URL = 'jdbc:mysql://localhost:3307/bankzy'
 $env:SPRING_DATASOURCE_USERNAME = 'bankzy_app'
 $env:SPRING_DATASOURCE_PASSWORD = $values['BANKZY_DB_PASSWORD']
 $env:BANKZY_DDL_AUTO = 'update'
+$env:BANKZY_EXPECT_DB = 'MySQL'
+$env:BANKZY_EXPECT_DB_NAME = 'bankzy'
 
 Push-Location $projectRoot
 try {
