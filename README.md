@@ -19,4 +19,6 @@ O fluxo é `feature/<descricao> → develop → release/vX.Y.Z → main`. Cada p
 
 Os PRs para `develop`, `release/*` e `main` exigem os checks de rota, build, testes e segurança e **uma aprovação** de alguém com acesso de escrita. O autor não pode aprovar o próprio PR. Os arquivos `.github/rulesets/*.json` guardam as regras. PRs abertos pelo `GITHUB_TOKEN` podem exigir uma liberação adicional para executar a Action.
 
-A CI atual usa PostgreSQL temporário para verificar a conexão e exige 90% de cobertura das linhas de código de negócio. O MySQL local é testado pelo script acima. Quando a branch for preparada para merge, ambos os caminhos precisam passar; nenhum recurso AWS é criado por este workflow.
+A CI usa PostgreSQL temporário para validar conexão e persistência, além de build, `bootJar`, vulnerabilidades, segredos, configuração e pelo menos 90% de cobertura das linhas de código de negócio. A revisão de dependências roda nos PRs. O MySQL local é validado pelo script acima. Nenhum recurso AWS é criado por esse workflow.
+
+O versionamento segue SemVer: `feat:` incrementa minor, `fix:` e demais mudanças incrementam patch, e `BREAKING CHANGE` ou `!` incrementam major. Os rótulos `semver:major` e `semver:minor` permitem definir explicitamente o incremento.
