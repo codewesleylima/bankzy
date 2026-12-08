@@ -22,7 +22,7 @@ Há **um workflow** em `.github/workflows/ci.yml`. Pushes em `feature/*`, `devel
 
 O workflow valida build e `bootJar`, inicialização com PostgreSQL real em um serviço temporário do runner, teste de conexão, dependências adicionadas, vulnerabilidades de severidade alta ou crítica, segredos e configuração. As ações de terceiros estão fixadas em commits completos. O grafo de dependências e os alertas do GitHub estão habilitados.
 
-Os arquivos `.github/rulesets/*.json` registram as proteções para `develop`, `release/*` e `main`: merge somente por PR, checks de rota e verificação obrigatórios, sem exigir aprovação de outra pessoa. Revisão por colegas continua recomendada. A Action usa permissão de escrita somente no job que cria branches e PRs ou registra a tag.
+Os arquivos `.github/rulesets/*.json` registram as proteções para `develop`, `release/*` e `main`: merge somente por PR, checks de rota e verificação obrigatórios, e **uma aprovação** de outra pessoa com acesso de escrita. O autor do PR não pode aprovar o próprio PR. A Action usa permissão de escrita somente no job que cria branches e PRs ou registra a tag.
 
 PRs abertos pelo `GITHUB_TOKEN` podem mostrar **Approve workflows to run** no GitHub. Nesse caso, alguém com acesso de escrita precisa liberar a execução uma vez para aquele PR. Para eliminar essa intervenção, configure futuramente um GitHub App específico para promoção, com acesso mínimo a Contents e Pull requests, e substitua o token do job de promoção.
 
