@@ -1,25 +1,24 @@
 # Bankzy
 
-API em Java 25, Spring Boot 4.2 e Gradle. O projeto ainda está no início: por enquanto contém o bootstrap da aplicação e um teste de inicialização.
+API em Java 25, Spring Boot 4.2 e Gradle. A branch de funcionalidades contém os modelos de usuário, repositório, serviço de criação de conta e endpoint de cadastro.
 
-## Executar e testar
+## Banco local
 
-No Windows, com Java 25 instalado:
+O projeto usa um MySQL exclusivo em Docker: banco `bankzy`, usuário `bankzy_app`, porta local `3307` e volume persistente próprio. O script gera senhas únicas no `.env`, copia o template para o `application.properties` local e inicia o banco. Esses dois arquivos locais são ignorados pelo Git.
 
 ```powershell
-.\gradlew.bat clean check bootJar
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local.ps1 -TestOnly
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
 ```
 
-O teste local usa H2 em memória e verifica a conexão. Para executar a aplicação fora dos testes, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para um PostgreSQL disponível.
+O primeiro comando valida o contexto Spring e a conexão; o segundo inicia a API. Para conectar a outro MySQL, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`. O arquivo `src/main/resources/application.properties.example` explica os campos em inglês. O `ddl-auto=update` é usado somente no protótipo local; um deploy exigirá migrações controladas.
 
-## CI
+## Fluxo de branches e CI
 
-Há **um workflow** em `.github/workflows/ci.yml`. Um push em `feature/<descricao>` executa a esteira. Um PR para `main` também executa a esteira e só aceita origem `feature/<descricao>`.
+O fluxo é `feature/<descricao> → develop → release/vX.Y.Z → main`. Cada push em `feature/*` executa a esteira. **Depois de passar**, a Action abre ou reutiliza automaticamente o PR para `develop`; o merge é manual. Depois do merge em `develop`, a automação cria a próxima release SemVer e o PR de homologação. Depois do merge na release, cria o PR para `main`. O merge final registra a tag `vX.Y.Z`.
 
-O workflow valida build e `bootJar`, inicialização com PostgreSQL real em um serviço temporário do runner, teste de conexão, dependências adicionadas, vulnerabilidades de severidade alta ou crítica, segredos e configuração. As ações de terceiros estão fixadas em commits completos. O grafo de dependências e os alertas do GitHub estão habilitados.
+Os PRs para `develop`, `release/*` e `main` exigem os checks de rota, build, testes e segurança e **uma aprovação** de alguém com acesso de escrita. O autor não pode aprovar o próprio PR. Os arquivos `.github/rulesets/*.json` guardam as regras. PRs abertos pelo `GITHUB_TOKEN` podem exigir uma liberação adicional para executar a Action.
 
-O arquivo `.github/rulesets/main.json` registra a proteção aplicada no GitHub: integração em `main` apenas por PR, checks de rota e verificação obrigatórios, sem exigir aprovação de outra pessoa. Revisão por colegas continua recomendada.
+A CI usa PostgreSQL temporário para validar conexão e persistência, além de build, `bootJar`, vulnerabilidades, segredos, configuração e pelo menos 90% de cobertura das linhas de código de negócio. A revisão de dependências roda nos PRs. O MySQL local é validado pelo script acima. Nenhum recurso AWS é criado por esse workflow.
 
-O gate JaCoCo exige **90% das linhas do código de negócio** quando houver classes além do bootstrap `BankzyApplication`. Atualmente ele informa `N/A`, pois não existe código de negócio a medir. Esse resultado não deve ser apresentado como 90% de cobertura.
-
-Ainda não existem endpoints, infraestrutura, deploy nem observabilidade no repositório. Regressão HTTP, Terraform, integração externa e validação de telemetria serão acrescentados quando houver implementações reais para verificar. Nenhum recurso AWS é criado por este CI.
+O versionamento segue SemVer: `feat:` incrementa minor, `fix:` e demais mudanças incrementam patch, e `BREAKING CHANGE` ou `!` incrementam major. Os rótulos `semver:major` e `semver:minor` permitem definir explicitamente o incremento.

@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: bankzy
+      MYSQL_USER: bankzy_app
+      MYSQL_PASSWORD: ${BANKZY_DB_PASSWORD:?Set BANKZY_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${BANKZY_DB_ROOT_PASSWORD:?Set BANKZY_DB_ROOT_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - bankzy_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  bankzy_mysql_data:
