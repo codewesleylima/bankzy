@@ -2,15 +2,15 @@
 # Never commit application.properties or real database credentials.
 spring.application.name=bankzy
 
-# Choose the JDBC URL for your database. Examples:
-# MySQL:      jdbc:mysql://localhost:3306/bankzy
-# PostgreSQL: jdbc:postgresql://localhost:55432/bankzy
-spring.datasource.url=${SPRING_DATASOURCE_URL}
+# Replace the default JDBC URL if your MySQL host, port, or database differs.
+# Example for a local server: jdbc:mysql://localhost:3307/bankzy
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/bankzy}
 
 # Use a dedicated application user. Set these environment variables locally.
-spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:bankzy_app}
 spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
 
-# Validate mappings against an existing schema. Use migrations for schema changes.
-spring.jpa.hibernate.ddl-auto=validate
+# The local startup script uses "update" for the prototype database.
+# Keep "validate" for a deployed database and manage schema changes with migrations.
+spring.jpa.hibernate.ddl-auto=${BANKZY_DDL_AUTO:validate}
 spring.jpa.open-in-view=false
