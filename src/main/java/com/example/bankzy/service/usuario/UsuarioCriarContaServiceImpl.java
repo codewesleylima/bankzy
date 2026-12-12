@@ -3,8 +3,8 @@ package com.example.bankzy.service.usuario;
 import com.example.bankzy.domain.usuario.Usuario;
 import com.example.bankzy.domain.usuario.UsuarioContato;
 import com.example.bankzy.domain.usuario.UsuarioInfoPessoal;
-import com.example.bankzy.dto.request.CriarUsuarioRequisicao;
-import com.example.bankzy.dto.response.CriarUsuarioResposta;
+import com.example.bankzy.dto.request.CriarUsuarioRequest;
+import com.example.bankzy.dto.response.CriarUsuarioResponse;
 import com.example.bankzy.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -12,11 +12,11 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
 @Service
-public class UsuarioCriarContaServicoImpl implements UsuarioCriarContaServico {
+public class UsuarioCriarContaServiceImpl implements UsuarioCriarContaService {
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioCriarContaServicoImpl(UsuarioRepository usuarioRepository) {
+    public UsuarioCriarContaServiceImpl(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
 
@@ -28,21 +28,21 @@ public class UsuarioCriarContaServicoImpl implements UsuarioCriarContaServico {
 
     @Transactional
     @Override
-    public CriarUsuarioResposta registrar(CriarUsuarioRequisicao criarUsuarioRequisicao) {
+    public CriarUsuarioResponse registrar(CriarUsuarioRequest criarUsuarioRequest) {
         // Parse da data de nascimento de String para LocalDate
-        LocalDate dataAnalise = LocalDate.parse(criarUsuarioRequisicao.dataNascimento());
+        LocalDate dataNascimentoUsuario = LocalDate.parse(criarUsuarioRequest.dataNascimento());
         
-        // Criar UsuarioInfoPessoal usando setters (já que o construtor é protegido)
+        // Criar UsuarioInfoPessoal usando setters
         UsuarioInfoPessoal usuarioInfoPessoal = new UsuarioInfoPessoal();
-        usuarioInfoPessoal.setUsuarioCpf(criarUsuarioRequisicao.cpf());
-        usuarioInfoPessoal.setUsuarioDataNascimento(dataAnalise);
+        usuarioInfoPessoal.setUsuarioCpf(criarUsuarioRequest.cpf());
+        usuarioInfoPessoal.setUsuarioDataNascimento(dataNascimentoUsuario);
         
         // Criar UsuarioContato (tem construtor público)
-        UsuarioContato usuarioContato = new UsuarioContato(null, criarUsuarioRequisicao.email());
+        UsuarioContato usuarioContato = new UsuarioContato(null, criarUsuarioRequest.email());
         
         // Criar e configurar o Usuario
         Usuario usuario = new Usuario();
-        usuario.setNomeUsuario(criarUsuarioRequisicao.nomeCompleto());
+        usuario.setNomeUsuario(criarUsuarioRequest.nomeCompleto());
         usuario.setUsuarioInfoPessoal(usuarioInfoPessoal);
         usuario.setUsuarioContato(usuarioContato);
         
@@ -50,6 +50,7 @@ public class UsuarioCriarContaServicoImpl implements UsuarioCriarContaServico {
         Usuario usuarioSalvo = usuarioRepository.save(usuario);
         
         // Retornar a resposta
-        return CriarUsuarioResposta.deModelo(usuarioSalvo);
+        return CriarUsuarioResponse.doModelo(usuarioSalvo);
     }
 }
+
