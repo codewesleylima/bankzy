@@ -8,11 +8,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("usuario")
-public class UsuarioControlador {
+public class UsuarioController {
 
     private final UsuarioCriarContaService usuarioCriarContaService;
 
-    public UsuarioControlador(UsuarioCriarContaService usuarioCriarContaService) {
+    public UsuarioController(UsuarioCriarContaService usuarioCriarContaService) {
         this.usuarioCriarContaService = usuarioCriarContaService;
     }
 
