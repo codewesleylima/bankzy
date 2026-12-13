@@ -13,6 +13,6 @@ public class UsuarioEndereco {
     private String usuarioCidade;
     private String usuarioCep;
 
-    protected UsuarioEndereco() {}
+    public UsuarioEndereco() {}
 
 }
