@@ -12,7 +12,7 @@ public class UsuarioContato {
     private String usuarioNumeroTelefone;
     private String usuarioEmail;
 
-    protected UsuarioContato() {
+    public UsuarioContato() {
     }
 
     public UsuarioContato(String usuarioNumeroTelefone, String usuarioEmail) {
