@@ -1,14 +1,17 @@
 package com.example.bankzy.service.usuario;
 
 import com.example.bankzy.domain.usuario.Usuario;
-import com.example.bankzy.dto.request.CriarUsuarioRequest;
+import com.example.bankzy.dto.request.CriarUsuarioCompletoRequest;
+import com.example.bankzy.dto.response.BuscarDadosResumidosUsuarioResponse;
 import com.example.bankzy.dto.response.CriarUsuarioResponse;
 import jakarta.transaction.Transactional;
 
-public interface UsuarioCriarContaService {
-    @Transactional
-    Usuario criarNovoUsuario(Usuario usuario);
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
-    @Transactional
-    CriarUsuarioResponse registrar(CriarUsuarioRequest criarUsuarioRequest);
+public interface UsuarioCriarContaService {
+
+    BuscarDadosResumidosUsuarioResponse registrarNovoUsuarioCompleto(CriarUsuarioCompletoRequest criarUsuarioCompletoRequest);
+
 }
