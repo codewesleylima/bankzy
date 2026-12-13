@@ -1,4 +1,4 @@
-package com.example.bankzy.dto.request;
+package com.example.bankzy.dto.usuario.request;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

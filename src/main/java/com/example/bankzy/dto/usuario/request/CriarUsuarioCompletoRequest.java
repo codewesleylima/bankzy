@@ -1,4 +1,4 @@
-package com.example.bankzy.dto.request;
+package com.example.bankzy.dto.usuario.request;
 
 public record CriarUsuarioCompletoRequest(
 

@@ -1,15 +1,11 @@
-package com.example.bankzy.controller.usuario;
+package com.example.bankzy.controller.usuario.usuario;
 
-import com.example.bankzy.domain.usuario.Usuario;
-import com.example.bankzy.dto.request.CriarUsuarioCompletoRequest;
-import com.example.bankzy.dto.response.BuscarDadosResumidosUsuarioResponse;
-import com.example.bankzy.dto.response.CriarUsuarioResponse;
+import com.example.bankzy.dto.usuario.request.CriarUsuarioCompletoRequest;
+import com.example.bankzy.dto.usuario.response.BuscarDadosResumidosUsuarioResponse;
 import com.example.bankzy.service.usuario.UsuarioBuscarDadosService;
 import com.example.bankzy.service.usuario.UsuarioCriarContaService;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController

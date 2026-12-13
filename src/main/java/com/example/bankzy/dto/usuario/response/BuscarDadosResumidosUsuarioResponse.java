@@ -1,4 +1,4 @@
-package com.example.bankzy.dto.response;
+package com.example.bankzy.dto.usuario.response;
 
 import com.example.bankzy.domain.usuario.Usuario;
 

@@ -1,9 +1,9 @@
 package com.example.bankzy.service.usuario;
 
 import com.example.bankzy.domain.usuario.Usuario;
-import com.example.bankzy.dto.response.BuscarDadosResumidosUsuarioResponse;
-import com.example.bankzy.mapper.UsuarioMapper;
-import com.example.bankzy.repository.UsuarioRepository;
+import com.example.bankzy.dto.usuario.response.BuscarDadosResumidosUsuarioResponse;
+import com.example.bankzy.mapper.usuario.UsuarioMapper;
+import com.example.bankzy.repository.usuario.UsuarioRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

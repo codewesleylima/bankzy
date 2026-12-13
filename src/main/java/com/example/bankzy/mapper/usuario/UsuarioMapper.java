@@ -1,8 +1,8 @@
-package com.example.bankzy.mapper;
+package com.example.bankzy.mapper.usuario;
 
 import com.example.bankzy.domain.usuario.*;
-import com.example.bankzy.dto.request.*;
-import com.example.bankzy.dto.response.BuscarDadosResumidosUsuarioResponse;
+import com.example.bankzy.dto.usuario.request.CriarUsuarioCompletoRequest;
+import com.example.bankzy.dto.usuario.response.BuscarDadosResumidosUsuarioResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
