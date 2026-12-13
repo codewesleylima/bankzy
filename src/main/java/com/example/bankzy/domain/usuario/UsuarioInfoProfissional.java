@@ -19,6 +19,6 @@ public class UsuarioInfoProfissional {
     private BigDecimal infoProRenda;
     private LocalDate infoProDataAdmissao;
 
-    protected UsuarioInfoProfissional() {}
+    public UsuarioInfoProfissional() {}
 
 }
