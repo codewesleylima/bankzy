@@ -1,56 +1,36 @@
 package com.example.bankzy.service.usuario;
 
-import com.example.bankzy.domain.usuario.Usuario;
-import com.example.bankzy.domain.usuario.UsuarioContato;
-import com.example.bankzy.domain.usuario.UsuarioInfoPessoal;
-import com.example.bankzy.dto.request.CriarUsuarioRequest;
-import com.example.bankzy.dto.response.CriarUsuarioResponse;
+import com.example.bankzy.domain.usuario.*;
+import com.example.bankzy.dto.request.CriarUsuarioCompletoRequest;
+import com.example.bankzy.dto.response.BuscarDadosResumidosUsuarioResponse;
+import com.example.bankzy.mapper.UsuarioMapper;
 import com.example.bankzy.repository.UsuarioRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.time.LocalDate;
+import java.util.UUID;
 
 @Service
 public class UsuarioCriarContaServiceImpl implements UsuarioCriarContaService {
 
     private final UsuarioRepository usuarioRepository;
+    private final UsuarioMapper usuarioMapper;
 
-    public UsuarioCriarContaServiceImpl(UsuarioRepository usuarioRepository) {
+    public UsuarioCriarContaServiceImpl(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper) {
         this.usuarioRepository = usuarioRepository;
+        this.usuarioMapper = usuarioMapper;
     }
 
-    @Transactional
     @Override
-    public Usuario criarNovoUsuario(Usuario usuario) {
-        return usuarioRepository.save(usuario);
-    }
+    public BuscarDadosResumidosUsuarioResponse registrarNovoUsuarioCompleto(CriarUsuarioCompletoRequest criarUsuarioCompletoRequest)  {
 
-    @Transactional
-    @Override
-    public CriarUsuarioResponse registrar(CriarUsuarioRequest criarUsuarioRequest) {
-        // Parse da data de nascimento de String para LocalDate
-        LocalDate dataNascimentoUsuario = LocalDate.parse(criarUsuarioRequest.dataNascimento());
-        
-        // Criar UsuarioInfoPessoal usando setters
-        UsuarioInfoPessoal usuarioInfoPessoal = new UsuarioInfoPessoal();
-        usuarioInfoPessoal.setUsuarioCpf(criarUsuarioRequest.cpf());
-        usuarioInfoPessoal.setUsuarioDataNascimento(dataNascimentoUsuario);
-        
-        // Criar UsuarioContato (tem construtor público)
-        UsuarioContato usuarioContato = new UsuarioContato(null, criarUsuarioRequest.email());
-        
-        // Criar e configurar o Usuario
-        Usuario usuario = new Usuario();
-        usuario.setNomeUsuario(criarUsuarioRequest.nomeCompleto());
-        usuario.setUsuarioInfoPessoal(usuarioInfoPessoal);
-        usuario.setUsuarioContato(usuarioContato);
-        
-        // Persistir no banco de dados
+        Usuario usuario = usuarioMapper.toUsuario(criarUsuarioCompletoRequest);
         Usuario usuarioSalvo = usuarioRepository.save(usuario);
-        
-        // Retornar a resposta
-        return CriarUsuarioResponse.doModelo(usuarioSalvo);
+
+        return usuarioMapper.toResumo(usuarioSalvo);
+
     }
+
 }
 
